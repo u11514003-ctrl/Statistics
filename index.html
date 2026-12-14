@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>教統期末總複習</title>
+<meta name="claude:search" content="心理與教育統計學期末考的線上複習練習單。每頁先整理課本重點，再做選擇題與填答題，選錯會先給提示；附常態分配、單雙側決斷值、標準誤與信賴區間的小試算工具。格線筆記紙版型，藍色楷體標題與黃色便利貼。">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;600&display=swap">
+<style>
+/* 版面：格線筆記紙上一頁一主題（同上課投影片的筆記本風格），頂端橘帶、藍色楷體標題、黃色便利貼放提醒 */
+:root{
+  --paper:#fbf8f1; --grid:#e9e3d6; --card:#fffefa; --ink:#23211d; --muted:#6e675c; --rule:#ddd5c4;
+  --blue:#0039ac; --blue-soft:#e7edfb; --orange:#e8722c; --sticky:#fff1a8; --sticky-line:#d9a533;
+  --ok:#2f7d47; --ok-soft:#e5f2e8; --no:#b3261e; --no-soft:#fbe8e6; --bar:#4a7fb5;
+  --display:"LXGW WenKai TC","DFKai-SB","BiauKai","Kaiti TC",serif;
+  --body:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#1d1c19; --grid:#2a2824; --card:#25231f; --ink:#eee8db; --muted:#a9a193; --rule:#3b372f;
+    --blue:#9db8ff; --blue-soft:#24304a; --orange:#ff9b5e; --sticky:#4b4320; --sticky-line:#a88a33;
+    --ok:#83d39b; --ok-soft:#1f3326; --no:#ff8c82; --no-soft:#3b2220; --bar:#6f9fd3; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#1d1c19; --grid:#2a2824; --card:#25231f; --ink:#eee8db; --muted:#a9a193; --rule:#3b372f;
+  --blue:#9db8ff; --blue-soft:#24304a; --orange:#ff9b5e; --sticky:#4b4320; --sticky-line:#a88a33;
+  --ok:#83d39b; --ok-soft:#1f3326; --no:#ff8c82; --no-soft:#3b2220; --bar:#6f9fd3; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.75;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:28px 28px}
+button,input,select{font:inherit;color:inherit}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-top:6px solid var(--orange);border-bottom:1px solid var(--rule)}
+.top .in{max-width:960px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;
+  padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.brand{font-family:var(--display);color:var(--blue);font-size:19px;margin-right:auto}
+.tally{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.btn{border:1px solid var(--rule);background:var(--card);border-radius:8px;padding:5px 12px;cursor:pointer}
+.btn:hover{border-color:var(--blue)}
+.btn:focus-visible,.opt:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.btn.go{background:var(--blue);border-color:var(--blue);color:var(--card)}
+main{max-width:960px;margin:0 auto;padding-block:18px 8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.slide{display:none;min-width:0}
+.slide.on{display:block}
+.eyebrow{font-size:13px;letter-spacing:.08em;color:var(--orange);font-weight:600}
+h1,h2,h3{font-family:var(--display);color:var(--blue);text-wrap:balance;line-height:1.3;margin:.15em 0 .45em}
+h1{font-size:clamp(30px,6vw,46px)}
+h2{font-size:clamp(25px,4.6vw,34px)}
+h3{font-size:20px;margin-top:1.1em}
+p{max-width:65ch}
+.lead{font-size:19px}
+.rule{background:var(--blue-soft);border-radius:10px;padding:12px 16px;margin:12px 0}
+.sticky{background:var(--sticky);border:1px solid var(--sticky-line);border-radius:4px;padding:10px 14px;margin:12px 0;transform:rotate(-.6deg);max-width:560px}
+.panel{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:14px 16px;margin:12px 0;min-width:0}
+.src{color:var(--muted);font-size:14px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{border:1px solid var(--rule);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--blue-soft);color:var(--blue);font-weight:600}
+td.c,th.c{text-align:center}
+.q{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:12px 14px;margin:12px 0}
+.q .stem{font-weight:600;margin-bottom:8px}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opts.row{flex-direction:row;flex-wrap:wrap}
+.opt{text-align:left;border:1px solid var(--rule);background:var(--paper);border-radius:8px;padding:6px 12px;cursor:pointer}
+.opt.right{background:var(--ok-soft);border-color:var(--ok)}
+.opt.wrong{background:var(--no-soft);border-color:var(--no)}
+.fb{margin-top:8px;padding:8px 12px;border-radius:8px}
+.fb.ok{background:var(--ok-soft)} .fb.no{background:var(--no-soft)}
+.num{width:7.5em;padding:4px 8px;border:1px solid var(--rule);border-radius:6px;background:var(--paper)}
+.wide{width:100%;max-width:30em}
+.kpi{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.kpi div{background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:6px 14px;min-width:7.5em}
+.kpi b{display:block;font-size:24px;color:var(--blue);font-variant-numeric:tabular-nums}
+.kpi span{font-size:13px;color:var(--muted)}
+.kpi .moved b{color:var(--orange)}
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:10px}
+.map button{text-align:left;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:10px 14px;cursor:pointer}
+.map button b{font-family:var(--display);color:var(--blue);font-size:18px;display:block}
+.map button span{font-size:14px;color:var(--muted)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:12px}
+.gallery figure{margin:0;text-align:center}
+.gallery figcaption{font-size:15px}
+svg{max-width:100%;height:auto}
+svg text{fill:var(--ink);font-family:var(--body)}
+.pager{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:22px 0 30px}
+.pager .count{font-variant-numeric:tabular-nums;color:var(--muted)}
+.cover-data{font-family:var(--display);font-size:clamp(26px,5vw,40px);color:var(--ink);letter-spacing:.04em}
+.arrow{color:var(--orange);font-size:28px;line-height:1}
+ul.check li{margin:4px 0}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;background:var(--sticky);border:1px solid var(--sticky-line);margin-left:6px;vertical-align:middle}
+@media (prefers-reduced-motion: reduce){ .sticky{transform:none} }
+@media (max-width:520px){ body{font-size:16px} table{font-size:14px} .lead{font-size:17px} }
+.tag.warn{background:var(--no-soft);border-color:var(--no)}
+details{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:8px 14px;margin:10px 0}
+details summary{cursor:pointer;font-weight:600;color:var(--blue)}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <div class="brand">心理與教育統計學｜期末總複習</div>
+  <button class="btn" type="button" data-goto="cover">首頁</button>
+  <button class="btn" type="button" data-goto="map">目錄</button>
+  <span class="tally" id="tally">已練習 0 題</span>
+  <button class="btn" id="resetBtn" type="button">清除作答</button>
+</div></header>
+
+<main id="main">
+
+<section class="slide" data-name="cover">
+  <div class="eyebrow">期末考前總複習 · 3.2–3.4、第四章、第五章、6.1、上課講義、小考 2 檢討</div>
+  <h1>期末考範圍複習與練習</h1>
+  <p class="lead">每頁先整理課本與講義的重點，再附練習題。選錯會先給提示，可以再選一次；每題都有答案和出處（蘇＝課本頁碼或節次）。標<span class="tag warn">小考 2 常錯</span>的，是小考 2 比較多人錯的地方，請多練幾次。</p>
+  <p><button class="btn go" type="button" data-goto="exam">開始複習 →</button></p>
+  <p class="src">授課教師：游錦雲｜臺北市立大學心理與諮商學系</p>
+</section>
+
+<section class="slide" data-name="exam">
+  <div class="eyebrow">考試說明</div>
+  <h2>期末考怎麼準備</h2>
+  <div class="panel">
+    <h3 style="margin-top:0">範圍</h3>
+    <p style="margin:0">教科書 3.2 常態分配、3.3 樣本與母群、3.4 機率、第四章假設考驗、第五章樣本平均數的假設考驗、6.1 錯誤的決定；上課講義、小考 2 檢討。</p>
+    <h3>題型（可能有）</h3>
+    <p style="margin:0">名詞解釋（寫完整，能舉例更好）；是非題、選擇題、填充題；簡答題（Z 考驗、研究報告的判讀（p 值、信賴區間）、找出錯誤的說法）；計算題（假設考驗：寫出假設、計算、決策與結論；信賴區間）。可以使用計算機；題目需要的 Z 決斷值都會提供，不需查表；不附公式。</p>
+    
+    
+  </div>
+  <div class="sticky">課本 p.131 成功小秘訣：進行假設考驗的五個步驟時，請畫出像圖 4-8 的圖形──標出決斷值、陰影區和樣本的位置。</div>
+  <p class="src">課本：蘇文賢編譯（2024）《心理與教育統計學》第四版。</p>
+</section>
+
+<section class="slide" data-name="map">
+  <div class="eyebrow">複習地圖</div>
+  <h2>五個部分，點一下直接跳過去</h2>
+  <div class="map" id="mapGrid"></div>
+</section>
+
+<section class="slide" data-name="normal">
+  <div class="eyebrow">第一部分　常態分配 · 3.2.2，蘇，pp. 76–77</div>
+  <h2>50%－34%－14% 規則</h2>
+  <div class="rule">常態分配是對稱的：<b>50%</b> 的分數高於平均數；平均數到 1 個標準差之間約 <b>34%</b>；1 到 2 個標準差之間約 <b>14%</b>；高於 2 個標準差只剩約 <b>2%</b>（50% − 34% − 14% ＝ 2%）。所以平均數上下 1 個標準差之內約 68%。</div>
+  <div class="panel scroll">
+    <svg viewBox="0 0 560 190" width="560" height="190" role="img" aria-label="常態分配與 50-34-14 規則">
+      <path d="M20 170 C 140 170 170 30 280 30 C 390 30 420 170 540 170" fill="none" stroke="var(--bar)" stroke-width="3"/>
+      <line x1="20" y1="170" x2="540" y2="170" stroke="var(--ink)"/>
+      <g font-size="13" text-anchor="middle">
+        <line x1="280" y1="30" x2="280" y2="170" stroke="var(--rule)"/><line x1="200" y1="80" x2="200" y2="170" stroke="var(--rule)"/><line x1="360" y1="80" x2="360" y2="170" stroke="var(--rule)"/>
+        <line x1="120" y1="150" x2="120" y2="170" stroke="var(--rule)"/><line x1="440" y1="150" x2="440" y2="170" stroke="var(--rule)"/>
+        <text x="240" y="125">34%</text><text x="320" y="125">34%</text><text x="160" y="160">14%</text><text x="400" y="160">14%</text><text x="75" y="160">2%</text><text x="485" y="160">2%</text>
+        <text x="120" y="186">−2</text><text x="200" y="186">−1</text><text x="280" y="186">0</text><text x="360" y="186">+1</text><text x="440" y="186">+2</text>
+      </g>
+    </svg>
+  </div>
+  <div id="qNormal"></div>
+</section>
+
+<section class="slide" data-name="table">
+  <div class="eyebrow">第一部分　常態分配 · 3.2.3–3.2.5，蘇，pp. 79–84</div>
+  <h2>原始分數 ↔ Z 分數 ↔ 比率</h2>
+  <div class="rule">找比率：① 原始分數換成 Z ＝ (X − M) / SD → ② 畫常態曲線、標出要找的範圍 → ③ 用 50%－34%－14% 粗估 → ④ 查常態分配表（% Mean to Z、% in Tail）→ ⑤ 檢查精確比率是否落在粗估範圍內。<br>反過來由比率找分數：先查表找 Z，再算 X ＝ (Z)(SD) ＋ M。</div>
+  <div class="panel">
+    <b>試算一下</b>（結果和查表可能差 0.01%）<br>
+    <label for="nM">M</label> <input class="num" id="nM" type="number" value="80">
+    <label for="nSD">SD</label> <input class="num" id="nSD" type="number" value="8">
+    <label for="nX">X</label> <input class="num" id="nX" type="number" value="92">
+    <button class="btn go" id="nGo" type="button">算 Z 與比率</button>
+    <div id="nOut" style="margin-top:6px"></div>
+  </div>
+  <div class="sticky">常用的 Z：前 5%（單側）→ 1.645；前 2.5% → 1.96；前 1% → 2.33；前 0.5% → 2.58；前 10% → 1.28。</div>
+  <div id="qTable"></div>
+</section>
+
+<section class="slide" data-name="sample">
+  <div class="eyebrow">第二部分　樣本與母群、機率 · 3.3–3.4，蘇，pp. 87–96</div>
+  <h2>母群參數與樣本統計數</h2>
+  <div class="scroll"><table>
+    <tr><th></th><th>平均數</th><th>變異數</th><th>標準差</th><th>特性</th></tr>
+    <tr><td>母群參數</td><td class="c">μ</td><td class="c">σ²</td><td class="c">σ</td><td>希臘字母；通常是未知的，要從樣本估計</td></tr>
+    <tr><td>樣本統計數</td><td class="c">M</td><td class="c">SD²</td><td class="c">SD</td><td>羅馬字母；根據已知的資料計算而得</td></tr>
+  </table></div>
+  <div class="rule"><b>隨機選擇</b>：母群中每個人被選到的機率相同（例如有全體名單，再用亂數表抽）。千萬不要和<b>隨意選擇</b>（找方便、剛好遇到的人）混為一談（蘇，p. 88）。<br><b>機率</b>：可能成功的結果數 ÷ 所有可能的結果數，介於 0 到 1；最終相對期望次數解釋＝重複很多次後，事件發生的比率（3.4）。</div>
+  <div id="qSample"></div>
+</section>
+
+<section class="slide" data-name="logic">
+  <div class="eyebrow">第三部分　假設考驗 · 4.2–4.3，蘇，pp. 115–124</div>
+  <h2>核心邏輯與五個步驟</h2>
+  <div class="rule">先假設虛無假設為真，看看得到這個樣本結果的機率有多低；如果低到比事先設定的顯著水準還低，就拒絕虛無假設，研究假設獲得支持（負負得正）。</div>
+  <div class="panel">
+    <ol>
+      <li><b>以母群為對象，使用研究假設與虛無假設重新陳述研究問題</b>　研究假設有方向嗎？（降低 → μ1 ＜ μ2）</li>
+      <li><b>決定比較分配的特性</b>　虛無假設為真時的分配：形態、平均數、標準差（第五章是平均數的分配）</li>
+      <li><b>決定比較分配的樣本決斷值，以決定拒絕虛無假設的時機</b>　單側或雙側？α ＝ .05 或 .01？</li>
+      <li><b>決定樣本分數在比較分配的數值</b>　算 Z</li>
+      <li><b>決定是否拒絕虛無假設</b>　比較步驟三與步驟四；結論要回到研究問題</li>
+    </ol>
+    <p class="src" style="margin:0">步驟名稱：蘇，p. 141 實際解題範例。</p>
+  </div>
+  <div id="qLogic"></div>
+</section>
+
+<section class="slide" data-name="tails">
+  <div class="eyebrow">第三部分　假設考驗 · 4.4，蘇，pp. 125–131；表 4-2 <span class="tag warn">小考 2 常錯</span></div>
+  <h2>單側與雙側：決斷值與判斷</h2>
+  <div class="scroll"><table>
+    <tr><th>顯著水準</th><th class="c">單側考驗</th><th class="c">雙側考驗</th></tr>
+    <tr><td>.05</td><td class="c">−1.645 或 +1.645</td><td class="c">−1.96 與 +1.96</td></tr>
+    <tr><td>.01</td><td class="c">−2.33 或 +2.33</td><td class="c">−2.58 與 +2.58</td></tr>
+  </table></div>
+  <div class="sticky">雙側的決斷值比較極端（1.96 ＞ 1.645），所以雙側「比較不容易」拒絕虛無假設。單側或雙側要在研究之前就決定（蘇，p. 128）。</div>
+  <div class="panel">
+    <b>判斷器</b>：輸入樣本的 Z，選考驗方式，看看要不要拒絕虛無假設。<br>
+    <label for="tZ">樣本 Z</label> <input class="num" id="tZ" type="number" step="0.01" value="-1.80">
+    <select class="num" id="tTail" aria-label="考驗方式"><option value="L">單側（預測較低）</option><option value="R">單側（預測較高）</option><option value="T">雙側</option></select>
+    <select class="num" id="tA" aria-label="顯著水準"><option>.05</option><option>.01</option></select>
+    <button class="btn go" id="tGo" type="button">判斷</button>
+    <div id="tOut" style="margin-top:6px"></div>
+  </div>
+  <div id="qTails"></div>
+</section>
+
+<section class="slide" data-name="conclude">
+  <div class="eyebrow">第三部分　假設考驗 · 4.3、4.5、4.6，蘇，pp. 121、133–137</div>
+  <h2>結論怎麼寫、怎麼讀</h2>
+  <div class="rule">拒絕虛無假設：研究結果達到統計的顯著性，研究結果「支持」研究假設──不能說「證明」或「為真」。<br>無法拒絕虛無假設：研究沒有定論；不能說研究結果支持或證實虛無假設（蘇，p. 121）。<br>研究文章：寫出精確的 p 值，並報告效果量（蘇，pp. 133、137）。</div>
+  <div class="sticky">結論要回到研究問題：除了「拒絕 H0」，再用一句話說出這代表什麼。</div>
+  <div id="qConclude"></div>
+</section>
+
+<section class="slide" data-name="means">
+  <div class="eyebrow">第四部分　平均數的次數分配 · 5.1，蘇，pp. 150–160</div>
+  <h2>平均數次數分配的三項規則</h2>
+  <div class="rule">① 平均數次數分配的平均數，和母群個別分數的平均數相同：μM ＝ μ。<br>② 離度比較小：σM² ＝ σ² / N，σM ＝ √σM²（平均數的標準誤）。<br>③ 形態接近常態：每個樣本超過 30 人，或母群本身是常態，平均數次數分配就近似常態分配。</div>
+  <div class="panel">
+    <b>拖拉看看：樣本越大，標準誤越小</b>（母群 σ ＝ <span id="sSig">12</span>）<br>
+    <label for="sN" class="src">樣本數 N</label><br>
+    <input type="range" id="sN" min="1" max="100" value="4" style="width:100%;max-width:26em">
+    <div class="kpi" id="sKpi"></div>
+  </div>
+  <div class="sticky">三種分配：母群個別分數的分配、一個樣本的分數分配、樣本平均數的分配。變異量最小的是樣本平均數的分配。</div>
+  <div id="qMeans"></div>
+</section>
+
+<section class="slide" data-name="ztest">
+  <div class="eyebrow">第四部分　樣本平均數的 Z 考驗 · 5.2，蘇，pp. 160–166</div>
+  <h2>樣本不只一個人時</h2>
+  <div class="rule">步驟和第四章一樣，只差在<b>比較分配是平均數的次數分配</b>：μM ＝ μ，σM ＝ σ / √N。<br>樣本的 Z ＝ (M − μM) / σM。</div>
+  <div id="qZtest"></div>
+</section>
+
+<section class="slide" data-name="ci">
+  <div class="eyebrow">第四部分　標準誤與信賴區間 · 5.5，蘇，pp. 170–175</div>
+  <h2>信賴區間</h2>
+  <div class="rule">95% 信賴區間：信賴界限 ＝ M ± (1.96)(σM)；99%：M ± (2.58)(σM)。<br>意思：有 95% 的信心，真正的母群平均數落在這個區間之內（蘇，p. 173）。<br>和假設考驗的關係：虛無假設的母群平均數<b>不在</b> 95% 信賴區間內 → 以 .05 雙側考驗會拒絕虛無假設。</div>
+  <div class="panel">
+    <b>試算信賴區間</b><br>
+    <label for="cM">M</label> <input class="num" id="cM" type="number" value="108">
+    <label for="cS">σM</label> <input class="num" id="cS" type="number" value="4">
+    <select class="num" id="cL" aria-label="信賴水準"><option value="1.96">95%</option><option value="2.58">99%</option></select>
+    <button class="btn go" id="cGo" type="button">算信賴界限</button>
+    <div id="cOut" style="margin-top:6px"></div>
+  </div>
+  <div class="sticky">研究文章長條圖上的「誤差線」，可能是標準誤，也可能是信賴區間，要看圖下方的說明文字（蘇，p. 179）。</div>
+  <div id="qCI"></div>
+</section>
+
+<section class="slide" data-name="errors">
+  <div class="eyebrow">第四部分　錯誤的決定 · 6.1，蘇，pp. 194–197</div>
+  <h2>第一類型錯誤與第二類型錯誤</h2>
+  <div class="rule"><b>第一類型錯誤</b>：當虛無假設事實上為真時、卻拒絕了虛無假設；當研究假設實際上並不為真時，卻獲得了具有統計顯著性的結果（p. 194）。犯下第一類型錯誤的機率＝alpha（α），等同於顯著水準（p. 195）。<br>
+  <b>第二類型錯誤</b>：當虛無假設事實上為假時，卻沒有拒絕虛無假設；當研究假設事實上為真時，卻沒有得到具有統計顯著性的結果。犯下第二類型錯誤的機率＝beta（β）（p. 195）。</div>
+  <div class="panel"><b>表 6-1　假設考驗之可能的結果（p. 197）</b><br>
+  拒絕虛無假設：虛無假設為真 → 第一類型錯誤；研究假設為真 → 正確決定<br>
+  不能拒絕虛無假設：虛無假設為真 → 正確決定；研究假設為真 → 第二類型錯誤</div>
+  <div class="sticky">顯著水準設得越嚴格（例如 .001），第一類型錯誤變少、第二類型錯誤變多；設得越寬鬆（例如 .20）則相反（p. 196）。</div>
+  <div id="qErr"></div>
+</section>
+
+<section class="slide" data-name="full">
+  <div class="eyebrow">第五部分　綜合練習 · 五個步驟寫一次</div>
+  <h2>先自己寫，再打開對照</h2>
+  <div class="panel">某量表分數在一般大學生母群呈常態分配，μ ＝ 20，σ ＝ 6。研究者隨機抽出 36 位大學生參加一項時間管理工作坊，預期課程能「提高」量表分數。課程結束後，這 36 人的平均分數 M ＝ 22。請以 .05 的顯著水準，用五個步驟完成假設考驗。</div>
+  <details><summary>步驟一</summary>母群一：參加時間管理工作坊的大學生；母群二：一般大學生。研究假設 μ1 ＞ μ2；虛無假設 μ1 ≤ μ2。</details>
+  <details><summary>步驟二</summary>比較分配＝平均數的次數分配：μM ＝ 20；σM ＝ 6 / √36 ＝ 1；常態分配（母群為常態，而且 N ＞ 30）。</details>
+  <details><summary>步驟三</summary>預期「提高」，單側（右尾）；α ＝ .05，決斷值 Z ＝ +1.645。</details>
+  <details><summary>步驟四</summary>Z ＝ (22 − 20) / 1 ＝ 2.00。</details>
+  <details><summary>步驟五</summary>2.00 比 1.645 更極端，落在右尾的拒絕區，拒絕虛無假設。研究結果支持研究假設：參加時間管理工作坊的大學生，量表平均分數高於一般大學生。</details>
+  <details><summary>延伸：如果改用雙側考驗呢？</summary>雙側 α ＝ .05 的決斷值是 ±1.96；2.00 仍比 1.96 極端，還是拒絕虛無假設。若 M ＝ 21.8，Z ＝ 1.80：單側會拒絕，雙側不會──所以方向要在研究之前就決定。</details>
+  <div class="sticky">畫圖：在平均數的分配上標出 20、決斷值 1.645 的位置與右尾陰影，再標出 M ＝ 22（Z ＝ 2.00）。</div>
+</section>
+
+<section class="slide" data-name="check">
+  <div class="eyebrow">考前檢核</div>
+  <h2>考前，確認你會這些</h2>
+  <div class="panel">
+    <ul class="check">
+      <li>50%－34%－14% 規則；用常態分配表在原始分數、Z 分數、比率之間互換</li>
+      <li>母群參數（μ、σ）與樣本統計數（M、SD）；隨機選擇與隨意選擇</li>
+      <li>機率的意思與計算；機率介於 0 到 1</li>
+      <li>假設考驗的五個步驟，每一步要寫什麼；研究假設與虛無假設的寫法（看方向）</li>
+      <li>比較分配是虛無假設為真時的分配</li>
+      <li>單側與雙側的決斷值（.05：1.645／1.96；.01：2.33／2.58），哪一個比較容易拒絕</li>
+      <li>拒絕與無法拒絕虛無假設時，結論怎麼寫；不能說「證明」</li>
+      <li>平均數次數分配的三項規則；標準誤 σM ＝ σ / √N；樣本越大，標準誤越小</li>
+      <li>樣本平均數的 Z 考驗；95% 與 99% 信賴區間的計算與意思</li>
+      <li>研究文章中的 p 值、信賴區間、誤差線怎麼讀</li>
+      <li>第一類型錯誤（α）與第二類型錯誤（β）；顯著水準嚴格或寬鬆時兩者怎麼變</li>
+    </ul>
+  </div>
+</section>
+
+<nav class="pager">
+  <button class="btn" id="prev" type="button">← 上一頁</button>
+  <span class="count" id="count"></span>
+  <button class="btn" id="next" type="button">下一頁 →</button>
+</nav>
+</main>
+<script>
+(function(){
+"use strict";
+var answered={};
+function $(id){return document.getElementById(id);}
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;}
+function tally(){var n=0;for(var k in answered)n++;$('tally').textContent='已練習 '+n+'／'+qid+' 題';}
+function fmt(x){return (Math.round(x*100)/100).toString();}
+function nums(s){return String(s).split(/[\s,，、]+/).filter(function(t){return t!=='';}).map(Number).filter(function(x){return !isNaN(x);});}
+function mean(a){return a.reduce(function(s,x){return s+x;},0)/a.length;}
+function median(a){var b=a.slice().sort(function(x,y){return x-y;}),n=b.length;return n%2?b[(n-1)/2]:(b[n/2-1]+b[n/2])/2;}
+function modes(a){var c={},mx=0;a.forEach(function(x){c[x]=(c[x]||0)+1;if(c[x]>mx)mx=c[x];});var m=[];for(var k in c)if(c[k]===mx)m.push(Number(k));m.sort(function(x,y){return x-y;});return{list:m,count:mx,n:Object.keys(c).length};}
+function sd(a){var m=mean(a);return Math.sqrt(a.reduce(function(s,x){return s+(x-m)*(x-m);},0)/a.length);}
+var qid=0;
+/* 練習規則：選錯先給提示、可以再選；連錯兩次才顯示正解。不記錄、不計分，只顯示已練習幾題。 */
+function pageNote(it){return it.e+(it.p?' <span class="src">（'+it.p+'）</span>':'');}
+function mc(box,it){
+  var id='q'+(qid++),q=el('div','q'),tries=0,done=false;q.appendChild(el('div','stem',it.q));
+  var o=el('div','opts'+(it.row?' row':'')),fb=el('div','fb');fb.hidden=true;
+  it.o.forEach(function(t,i){var b=el('button','opt',t);b.type='button';b.addEventListener('click',function(){
+    if(done||b.classList.contains('wrong'))return;
+    answered[id]=true;tally();fb.hidden=false;
+    if(i===it.a){done=true;b.classList.add('right');fb.className='fb ok';fb.innerHTML='<b>答對了。</b> '+pageNote(it);return;}
+    tries++;b.classList.add('wrong');
+    if(tries<2){fb.className='fb no';fb.innerHTML='<b>不對，再想想。</b> '+(it.h||'回頭看看這一頁上面的規則，再選一次。');return;}
+    done=true;o.children[it.a].classList.add('right');fb.className='fb no';fb.innerHTML='<b>正解：'+it.o[it.a]+'。</b> '+pageNote(it);});o.appendChild(b);});
+  q.appendChild(o);q.appendChild(fb);box.appendChild(q);
+}
+function fill(box,it){
+  var id='q'+(qid++),q=el('div','q'),tries=0,done=false;q.appendChild(el('div','stem',it.q));
+  var inp=el('input','num');inp.type='text';inp.inputMode='decimal';inp.id='f'+id;inp.setAttribute('aria-label','答案');
+  var b=el('button','btn','對答案');b.type='button';var fb=el('div','fb');fb.hidden=true;
+  b.addEventListener('click',function(){if(done)return;var v=parseFloat(String(inp.value).replace(/[，,\s]/g,''));
+    fb.hidden=false;if(isNaN(v)){fb.className='fb no';fb.textContent='請先輸入數字。';return;}
+    answered[id]=true;tally();
+    if(Math.abs(v-it.a)<=(it.tol||0.005)){done=true;fb.className='fb ok';fb.innerHTML='<b>答對了。</b> '+pageNote(it);return;}
+    tries++;
+    if(tries<2){fb.className='fb no';fb.innerHTML='<b>不對，再算一次。</b> '+(it.h||'檢查排序、加總與除以的人數。');return;}
+    done=true;fb.className='fb no';fb.innerHTML='<b>正解：'+it.a+'。</b> '+pageNote(it);});
+  q.appendChild(inp);q.appendChild(document.createTextNode(' '));q.appendChild(b);q.appendChild(fb);box.appendChild(q);
+}
+
+
+function erf(x){var s=x<0?-1:1;x=Math.abs(x);var t=1/(1+0.3275911*x);var y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);return s*y;}
+function phi(z){return 0.5*(1+erf(z/Math.SQRT2));}
+function pct(x){return (Math.round(x*10000)/100).toFixed(2)+'%';}
+var W='<span class="tag warn">小考 2 常錯</span>';
+function build(){
+  answered={};qid=0;tally();
+  ['qNormal','qTable','qSample','qLogic','qTails','qConclude','qMeans','qZtest','qCI','qErr'].forEach(function(k){$(k).innerHTML='';});
+  mc($('qNormal'),{q:'某測驗分數呈常態分配，M ＝ 500，SD ＝ 100。分數介於 400 到 600 之間的人，大約占：',o:['34%','50%','68%','95%'],a:2,e:'400 與 600 是平均數上下 1 個標準差：34% ＋ 34% ≈ 68%。',p:'蘇，pp. 76–77'});
+  mc($('qNormal'),{q:'同一個測驗，分數高於 600 的人，大約占：',o:['34%','16%','14%','2%'],a:1,e:'高於平均數的 50%，扣掉平均數到 +1 個標準差的 34%：50% − 34% ＝ 16%。',p:'蘇，pp. 76–77'});
+  mc($('qNormal'),{q:W+'在常態分配中，Z ＞ +2 或 Z ＜ −2 兩端合計大約占：',o:['2%','4%','10%','14%'],a:1,e:'一端約 2%（50% − 34% − 14%），兩端合計約 4%（查表 4.56%）。',p:'蘇，pp. 76–77'});
+  fill($('qTable'),{q:'M ＝ 80，SD ＝ 8，X ＝ 92 的 Z 分數是多少？',a:1.5,e:'(92 − 80) ÷ 8 ＝ 1.5。',p:'蘇，3.1'});
+  fill($('qTable'),{q:'承上題，分數高於 92 的人約占多少 %？（查 % in Tail）',a:6.68,tol:0.02,e:'Z ＝ 1.5 的 % in Tail ＝ 6.68%。',p:'蘇，p. 80 表 3-1；附錄 A'});
+  fill($('qTable'),{q:'同一份測驗（M ＝ 80，SD ＝ 8），分數高於 76 的人約占多少 %？',a:69.15,tol:0.02,e:'Z ＝ −0.5；平均數到 −0.5 是 19.15%，再加上高於平均數的 50%：69.15%。先畫圖：答案應在 50% 到 84% 之間。',p:'蘇，pp. 81–82'});
+  fill($('qTable'),{q:W+'同一份測驗，要挑出前 2.5% 的人，分數至少要多少？',a:95.68,tol:0.02,e:'前 2.5% 的 Z ＝ 1.96；X ＝ (1.96)(8) ＋ 80 ＝ 95.68。',p:'蘇，3.2.5，pp. 83–84'});
+  mc($('qTable'),{q:'由比率找原始分數，第一步要先做什麼？',o:['把原始分數直接乘以比率','先畫常態曲線，標出要找的範圍','直接用 50% 減掉比率','把比率換成機率再開根號'],a:1,e:'先畫圖、標出陰影區，再查表找 Z，最後 X ＝ (Z)(SD) ＋ M。',p:'蘇，p. 83'});
+  mc($('qSample'),{q:'下列何者是「樣本統計數」？',o:['μ','σ','M','σ²'],a:2,e:'樣本統計數用羅馬字母（M、SD²、SD）；母群參數用希臘字母（μ、σ²、σ）。',p:'蘇，3.3.3'});
+  mc($('qSample'),{q:'關於母群參數，下列何者正確？',o:['研究者通常可以直接得知','通常是未知的，必須從樣本的資料估計','一定等於樣本統計數','用羅馬字母表示'],a:1,e:'母群參數一般而言是未知的，且必須從你所取得之樣本的資料估計而得。',p:'蘇，3.3.3'});
+  mc($('qSample'),{q:'想調查全校學生對圖書館的滿意度，下列哪一種最接近隨機選擇？',o:['在圖書館門口訪問進出的學生','取得全校學生名單，用亂數表抽出 200 人','請老師在課堂上發給有興趣的同學','在校園社群網站張貼問卷連結'],a:1,e:'隨機選擇：有全體名單，每個人被選到的機率相同。其他三個是隨意選擇，樣本可能和母群差很多。',p:'蘇，p. 88'});
+  fill($('qSample'),{q:'袋子裡有 20 顆球，其中 5 顆紅球。隨機抽出一顆，抽到紅球的機率是多少？（寫成小數）',a:0.25,tol:0.001,e:'5 ÷ 20 ＝ .25。',p:'蘇，3.4'});
+  mc($('qSample'),{q:'在常態分配中，隨機抽出一個人，他的 Z 分數高於 +1.645 的機率約是：',o:['.01','.05','.10','.50'],a:1,e:'Z ＝ 1.645 以上的面積是 5%，所以機率約 .05。這就是 α ＝ .05 單側的決斷值。',p:'蘇，3.4–3.5'});
+  mc($('qLogic'),{q:'研究者預期某種放鬆訓練能「降低」考試焦慮（母群一：接受訓練者；母群二：一般學生）。研究假設是：',o:['μ1 ＝ μ2','μ1 ≠ μ2','μ1 ＜ μ2','μ1 ＞ μ2'],a:2,e:'預期降低 → 母群一的平均數小於母群二。虛無假設是 μ1 ≥ μ2。',p:'蘇，p. 117'});
+  mc($('qLogic'),{q:W+'比較分配是：',o:['研究假設為真時的分配','虛無假設為真時的母群情況','研究樣本本身的分數分配','收集完資料才決定的分配'],a:1,e:'比較分配所代表的是在虛無假設為真的情形下的母群情況；拿樣本和它比較，看樣本有多極端。',p:'蘇，p. 123'});
+  mc($('qLogic'),{q:W+'決斷值應該在什麼時候決定？',o:['算出樣本的 Z 之後','收集資料之前','看了 p 值之後','寫結論的時候'],a:1,e:'研究者在開始進行研究之前，就以比較分配為基礎，事先設定決斷值。',p:'蘇，pp. 118–119'});
+  mc($('qLogic'),{q:'假設考驗為什麼要繞一圈去考驗虛無假設？',o:['因為虛無假設比較重要','因為我們能算出「虛無假設為真時」得到這個結果的機率','因為研究假設不能寫成符號','因為統計軟體只能算虛無假設'],a:1,e:'我們知道虛無假設為真時的分配（比較分配），才能算出得到這個結果的機率；機率很低就拒絕虛無假設，研究假設獲得支持。',p:'蘇，pp. 115–117'});
+  mc($('qTails'),{q:W+'α ＝ .05，研究假設的方向正確。同一筆資料，下列何者正確？',o:['雙側考驗比單側考驗容易拒絕虛無假設','單側考驗的決斷值較不極端，比較容易拒絕虛無假設','兩者的決斷值相同','雙側考驗的決斷值是 ±1.645'],a:1,e:'單側 1.645，雙側 1.96；雙側比較極端，樣本要更極端才能拒絕。',p:'蘇，p. 127；表 4-2'});
+  mc($('qTails'),{q:W+'α ＝ .01 的雙側考驗，決斷值是：',o:['±1.96','±2.33','±2.58','±1.645'],a:2,e:'.01 雙側：兩端各 0.5%，Z ＝ ±2.58；.01 單側才是 2.33。',p:'表 4-2'});
+  mc($('qTails'),{q:'研究者預期降低，用單側（左尾）α ＝ .05。樣本 Z ＝ −1.80，應該：',o:['拒絕虛無假設','無法拒絕虛無假設','改用雙側再判斷','無法判斷'],a:0,e:'−1.80 比 −1.645 更極端，落在左尾的拒絕區。',p:'小考 2 計算題'});
+  mc($('qTails'),{q:'同上，但事先決定用雙側 α ＝ .05，樣本 Z ＝ −1.80，應該：',o:['拒絕虛無假設','無法拒絕虛無假設'],a:1,e:'雙側決斷值 ±1.96；−1.80 沒有比 −1.96 極端。這也說明單雙側要事先決定，不能看了結果再改。',p:'表 4-2；蘇，p. 128',row:true});
+  mc($('qTails'),{q:'研究者想知道新教材對成績「有沒有影響」（可能變好或變差），應用：',o:['單側（右尾）','單側（左尾）','雙側'],a:2,e:'無方向性的研究假設 → 雙側考驗。',p:'蘇，4.4',row:true});
+  mc($('qConclude'),{q:'拒絕虛無假設時，結論最恰當的寫法是：',o:['研究結果證明研究假設為真','研究結果支持研究假設，並說明它對研究問題的意義','研究假設 100% 正確','虛無假設被證明是錯的，所以研究處理一定很有效'],a:1,e:'研究結果是根據機率而來，所以只能說「支持」或「提供了證據」，不能說證明。',p:'蘇，p. 121'});
+  mc($('qConclude'),{q:'研究結果未達顯著，下列解讀何者正確？',o:['證明虛無假設為真','研究處理完全沒有效果','研究沒有定論；可能有差異，只是太小而偵測不出來','改用 α ＝ .10 就好'],a:2,e:'無法拒絕虛無假設，只意味該項研究是沒有定論的。',p:'蘇，p. 121'});
+  mc($('qConclude'),{q:'研究文章寫「p ＝ .004」，意思是：',o:['虛無假設為真的機率是 .004','如果虛無假設為真，得到這樣研究結果的機率是 .004','研究假設為真的機率是 .996','效果量是 .004'],a:1,e:'p 值是在虛無假設為真時，獲得該研究結果的機率。',p:'蘇，p. 137'});
+  mc($('qConclude'),{q:'依課本，報告研究結果時目前建議：',o:['只寫「顯著」或「不顯著」','寫出精確的 p 值，也報告效果量','只寫效果量，不必寫 p 值','全面禁止顯著性考驗'],a:1,e:'要給出精確的 p 值（例如 .03 或 .07），效果量也應該要寫出來；目前共識是保留顯著性考驗、但不要誤用。',p:'蘇，pp. 133–135'});
+  fill($('qMeans'),{q:'母群 σ ＝ 20，每個樣本 N ＝ 25。平均數的標準誤 σM 是多少？',a:4,e:'σM² ＝ 400 ÷ 25 ＝ 16，σM ＝ 4。',p:'蘇，公式 5-3'});
+  mc($('qMeans'),{q:'母群 μ ＝ 100。每次抽 25 人算平均數，平均數次數分配的平均數是：',o:['4','25','100','無法得知'],a:2,e:'規則①：平均數次數分配的平均數，和母群個別分數的平均數相同。',p:'蘇，p. 153'});
+  mc($('qMeans'),{q:'其他條件不變，樣本數從 16 人增加到 64 人（4 倍），標準誤會：',o:['變 4 倍','變一半','不變','變 1/4'],a:1,e:'σM ＝ σ / √N；N 變 4 倍，√N 變 2 倍，標準誤變一半。',p:'蘇，5.1'});
+  mc($('qMeans'),{q:'母群個別分數是偏態分配，但每個樣本有 50 人。平均數次數分配的形態最可能是：',o:['和母群一樣偏態','近似常態分配','矩形分配','雙峰分配'],a:1,e:'每個樣本超過 30 人，平均數次數分配就近似常態分配。',p:'蘇，pp. 156、179'});
+  mc($('qMeans'),{q:'為什麼平均數次數分配的變異比母群個別分數小？',o:['因為樣本數太少','因為樣本中極端的分數容易被其他分數抵消，平均數比較不會那麼極端','因為母群的變異數一定很小','因為平均數一定等於母群平均數'],a:1,e:'在任何一個樣本中，極端的分數很可能會被中間分數或是另一方向的極端分數所抵消。',p:'蘇，p. 179 本章摘要'});
+  fill($('qZtest'),{q:'μ ＝ 100，σ ＝ 20，N ＝ 25，樣本 M ＝ 108。樣本在比較分配上的 Z 是多少？',a:2,e:'σM ＝ 4；Z ＝ (108 − 100) ÷ 4 ＝ 2.00。',p:'蘇，5.2'});
+  mc($('qZtest'),{q:'承上題，以 α ＝ .05 雙側考驗：',o:['拒絕虛無假設','無法拒絕虛無假設'],a:0,e:'2.00 比 1.96 更極端，拒絕虛無假設。',p:'表 4-2',row:true});
+  mc($('qZtest'),{q:'承上題，若改用 α ＝ .01 雙側考驗：',o:['拒絕虛無假設','無法拒絕虛無假設'],a:1,e:'.01 雙側決斷值 ±2.58；2.00 不夠極端。',p:'表 4-2',row:true});
+  mc($('qZtest'),{q:'樣本不只一個人時，比較分配要用哪一個分配？',o:['母群個別分數的分配','樣本的分數分配','平均數的次數分配','任何常態分配'],a:2,e:'樣本是一個平均數，所以要和「平均數的次數分配」比較：μM ＝ μ，σM ＝ σ / √N。',p:'蘇，5.2'});
+  fill($('qCI'),{q:'M ＝ 108，σM ＝ 4。95% 信賴區間的下限是多少？',a:100.16,tol:0.02,e:'108 − (1.96)(4) ＝ 100.16；上限 115.84。',p:'蘇，5.5.4'});
+  mc($('qCI'),{q:'承上題，95% 信賴區間 100.16 到 115.84 不包含 100。以 .05 雙側考驗「μ ＝ 100」：',o:['拒絕虛無假設','無法拒絕虛無假設'],a:0,e:'虛無假設的平均數不在 95% 信賴區間內 → 拒絕；和前面算 Z ＝ 2.00 的結論一致。',p:'講義「信賴區間與假設考驗」',row:true});
+  mc($('qCI'),{q:'某研究報告樣本平均數的 95% 信賴區間為 30 到 38。最恰當的解讀是：',o:['95% 的受試者分數在 30 到 38 之間','有 95% 的信心，真正的母群平均數落在 30 到 38 之間','母群平均數一定是 34','樣本平均數有 95% 的機率是 34'],a:1,e:'信賴區間是對「母群平均數」的估計，不是個別分數的範圍。',p:'蘇，p. 173'});
+  mc($('qCI'),{q:'同一筆資料，99% 信賴區間和 95% 信賴區間相比：',o:['比較窄','比較寬','一樣寬','無法比較'],a:1,e:'99% 用 2.58 個標準誤，95% 用 1.96 個；要更有信心包含母群平均數，區間就更寬。',p:'蘇，5.5'});
+  mc($('qCI'),{q:'某研究 p ＝ .07，作者寫「接近顯著」。下列何者正確？',o:['等於達到 .05 的顯著水準','證明研究處理沒有效果','未達 .05 的顯著水準；報告精確的 p 值，讓讀者判斷','應改用 α ＝ .10'],a:2,e:'.07 沒有達到 .05；課本 5.3 討論「接近顯著」的爭議，報告時寫出精確的 p 值。',p:'蘇，5.3'});
+  mc($('qErr'),{q:'某醫院以 .05 顯著水準考驗一種新的止痛貼片，結果拒絕了虛無假設；但事實上這種貼片和一般貼片沒有差別。這屬於：',o:['第一類型錯誤','第二類型錯誤','正確決定'],a:0,e:'虛無假設事實上為真，卻拒絕了虛無假設 → 第一類型錯誤（p. 194）。',p:'蘇，6.1.1',row:true});
+  mc($('qErr'),{q:'研究者以 .01 顯著水準考驗一種新的記憶訓練，結果無法拒絕虛無假設；但事實上這種訓練是有效的。這屬於：',o:['第一類型錯誤','第二類型錯誤','正確決定'],a:1,e:'研究假設事實上為真，卻沒有得到具有統計顯著性的結果 → 第二類型錯誤（p. 195）。',p:'蘇，6.1.2',row:true});
+  mc($('qErr'),{q:'研究者把顯著水準設為 .10（比 .05 寬鬆）。下列何者正確？',o:['第一類型錯誤的機率變小','第一類型錯誤的機率變大，第二類型錯誤的機率變小','兩類錯誤的機率都變小','兩類錯誤的機率都不變'],a:1,e:'α 就是犯第一類型錯誤的機率；設得越寬鬆，越容易拒絕虛無假設 → 第一類型錯誤增加、第二類型錯誤減少（p. 196）。',p:'蘇，6.1.3'});
+}
+$('nGo').addEventListener('click',function(){var M=Number($('nM').value),S=Number($('nSD').value),X=Number($('nX').value);
+  if(!(S>0)){$('nOut').textContent='SD 要大於 0';return;}var z=(X-M)/S,lo=phi(z);
+  $('nOut').innerHTML='Z ＝ ('+X+' − '+M+') ÷ '+S+' ＝ <b>'+fmt(z)+'</b>；低於 X 約 <b>'+pct(lo)+'</b>，高於 X 約 <b>'+pct(1-lo)+'</b>；平均數到 X 約 '+pct(Math.abs(lo-0.5))+'。';});
+$('tGo').addEventListener('click',function(){var z=Number($('tZ').value),t=$('tTail').value,a=$('tA').value;
+  var c={'.05':{L:-1.645,R:1.645,T:1.96},'.01':{L:-2.33,R:2.33,T:2.58}}[a][t],rej;
+  if(t==='L')rej=z<=c;else if(t==='R')rej=z>=c;else rej=Math.abs(z)>=c;
+  var cs=t==='T'?'±'+c:(c>0?'+':'')+c;
+  $('tOut').innerHTML='決斷值：<b>'+cs+'</b>。樣本 Z ＝ '+z+(rej?'，比決斷值更極端，落在拒絕區 → <b>拒絕虛無假設</b>，研究結果支持研究假設。':'，沒有比決斷值更極端 → <b>無法拒絕虛無假設</b>，研究沒有定論。')
+   +(t==='L'&&z>0?'<br><span class="src">注意：預測較低，但樣本 Z 是正的，方向相反，不論多極端都不能拒絕。</span>':'')+(t==='R'&&z<0?'<br><span class="src">注意：預測較高，但樣本 Z 是負的，方向相反，不論多極端都不能拒絕。</span>':'');});
+function sUpd(){var n=Number($('sN').value),sg=12,se=sg/Math.sqrt(n);$('sKpi').innerHTML='<div><b>'+n+'</b><span>樣本數 N</span></div><div class="moved"><b>'+fmt(se)+'</b><span>標準誤 σM ＝ 12 ÷ √N</span></div><div><b>'+fmt(se*se)+'</b><span>σM² ＝ 144 ÷ N</span></div>';}
+$('sN').addEventListener('input',sUpd);
+$('cGo').addEventListener('click',function(){var M=Number($('cM').value),S=Number($('cS').value),z=Number($('cL').value);
+  if(!(S>0)){$('cOut').textContent='σM 要大於 0';return;}
+  $('cOut').innerHTML='下限 ＝ '+M+' − ('+z+')('+S+') ＝ <b>'+fmt(M-z*S)+'</b>；上限 ＝ '+M+' ＋ ('+z+')('+S+') ＝ <b>'+fmt(M+z*S)+'</b>';});
+
+/* 分頁 */
+var slides=Array.prototype.slice.call(document.querySelectorAll('.slide')),idx=0;
+var MAP=[['第一部分','常態分配：50-34-14、查表、由比率找分數','normal'],['第二部分','樣本與母群、機率','sample'],['第三部分','假設考驗：五步驟、單雙側、結論','logic'],['第四部分','平均數的分配、Z 考驗、信賴區間、錯誤的決定','means'],['第五部分','綜合練習：五個步驟寫一次','full']];
+MAP.forEach(function(m){var b=el('button','','<b>'+m[0]+'</b><span>'+m[1]+'</span>');b.type='button';b.addEventListener('click',function(){goName(m[2]);});$('mapGrid').appendChild(b);});
+function go(i){idx=Math.max(0,Math.min(slides.length-1,i));slides.forEach(function(s,j){s.classList.toggle('on',j===idx);});$('count').textContent=(idx+1)+' / '+slides.length;$('prev').disabled=idx===0;$('next').disabled=idx===slides.length-1;window.scrollTo(0,0);}
+function goName(n){for(var i=0;i<slides.length;i++)if(slides[i].getAttribute('data-name')===n){go(i);return;}}
+Array.prototype.forEach.call(document.querySelectorAll('[data-goto]'),function(b){b.addEventListener('click',function(){goName(b.getAttribute('data-goto'));});});
+$('prev').addEventListener('click',function(){go(idx-1);});$('next').addEventListener('click',function(){go(idx+1);});
+document.addEventListener('keydown',function(e){if(e.target&&/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='ArrowRight')go(idx+1);if(e.key==='ArrowLeft')go(idx-1);});
+$('resetBtn').addEventListener('click',function(){build();tally();});
+build();tally();sUpd();$('nGo').click();$('tGo').click();$('cGo').click();go(0);
+})();
+</script>
+</body>
+</html>
